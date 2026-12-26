@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-linen: #F6F3EC;
+  --color-linen-deep: #ECE6DA;
+  --color-paper: #FBF9F4;
+  --color-forest: #122B1F;
+  --color-forest-soft: #1B3B2B;
+  --color-ink: #15221B;
+  --color-ink-muted: #516058;
+  --color-clay: #A65134;
+  --color-clay-soft: #C46B4C;
+  --color-brass: #C4A874;
+  --color-brass-muted: #9E8557;
+  --font-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-dm-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+:root {
+  --linen: #F6F3EC;
+  --linen-deep: #ECE6DA;
+  --paper: #FBF9F4;
+  --forest: #122B1F;
+  --ink: #15221B;
+  --ink-muted: #516058;
+  --clay: #A65134;
+  --brass: #C4A874;
+  --hairline: rgba(21, 34, 27, 0.13);
+  --hairline-strong: rgba(21, 34, 27, 0.24);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--linen);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--linen);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Subtle archival linen paper grain */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background-color: #122B1F;
+  color: #F6F3EC;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-label {
+  font-family: var(--font-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.hairline-t {
+  border-top: 1px solid var(--hairline);
+}
+
+.hairline-b {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.hairline-all {
+  border: 1px solid var(--hairline);
+}
+
+.drop-cap::first-letter {
+  font-family: var(--font-display);
+  float: left;
+  font-size: 4.1rem;
+  line-height: 0.82;
+  padding-right: 0.7rem;
+  padding-top: 0.22rem;
+  font-weight: 500;
+  color: #122B1F;
+}
+
+@keyframes subtlePulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.06);
+  }
+}
+
+.animate-court-pulse {
+  animation: subtlePulse 3.6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@media print {
+  body::before,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
